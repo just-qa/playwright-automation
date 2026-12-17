@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PENBROTHERS HRIS — Playwright QA Control Center</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #0b1220;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #2563eb;
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: linear-gradient(90deg, #0f172a, #172554);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: 0.2px; }
+    .brand p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+    .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: #1e293b; border: 1px solid var(--border);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+    .dot.green { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .dot.red { background: var(--red); box-shadow: 0 0 8px var(--red); }
+    .dot.amber { background: var(--amber); animation: pulse 1s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    main {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 18px;
+      padding: 18px 24px 24px;
+      flex: 1;
+      min-height: 0;
+    }
+    @media (max-width: 1024px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .col { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .card h2 { margin: 0; font-size: 15px; font-weight: 700; color: #e2e8f0; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .full { grid-column: 1 / -1; }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+    input[type="text"], input[type="password"], input[type="number"] {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 8px 10px;
+      font-size: 13px;
+      outline: none;
+    }
+    input:focus { border-color: var(--accent); }
+    .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .checkbox-inline {
+      flex-direction: row; align-items: center; gap: 8px; color: var(--text); cursor: pointer;
+    }
+
+    button {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.05s, opacity 0.15s, background 0.15s;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    button:active { transform: translateY(1px); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent-2); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: #1d4ed8; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-green:hover:not(:disabled) { background: #15803d; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .btn-ghost { background: #0f172a; color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover:not(:disabled) { background: #1e293b; border-color: var(--accent); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    .suite-list {
+      max-height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+    }
+    .group-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    .suite-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--panel-2);
+      border: 1px solid #1f2937;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+    .suite-item label { flex-direction: row; align-items: center; gap: 8px; color: var(--text); cursor: pointer; flex: 1; }
+    .suite-file { font-size: 11px; color: var(--muted); font-family: Consolas, monospace; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .stat-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+    .stat-val { font-size: 22px; font-weight: 700; margin-top: 4px; }
+    .stat-val.pass { color: var(--green); }
+    .stat-val.fail { color: var(--red); }
+
+    .terminal-card { flex: 1; min-height: 420px; }
+    #terminal {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 14px;
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      flex: 1;
+      min-height: 360px;
+      max-height: 62vh;
+    }
+    .log-pass { color: #4ade80; }
+    .log-fail { color: #f87171; }
+    .log-info { color: #38bdf8; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px;
+      background: #0f172a; border: 1px solid var(--accent); color: var(--text);
+      padding: 10px 16px; border-radius: 10px; font-size: 13px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45); display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>PENBROTHERS HRIS / Payroll — Playwright QA Control Center</h1>
+      <p>Visual Regression Runner &bull; ExtJS + PHP E2E Automation Suite</p>
+    </div>
+    <div class="header-actions">
+      <div class="pill" id="serverPill"><span class="dot" id="serverDot"></span><span id="serverStatus">Server: Checking...</span></div>
+      <div class="pill" id="runPill"><span class="dot" id="runDot"></span><span id="runStatus">Idle</span></div>
+      <button class="btn-ghost" onclick="openPlaywrightUI()">🎬 Playwright UI Mode</button>
+      <button class="btn-ghost" onclick="openReport()">📊 HTML Report</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- LEFT COLUMN: Config & Module Picker -->
+    <div class="col">
+      <div class="card">
+        <div class="card-header">
+          <h2>1. Staging Environment (.env)</h2>
+          <button class="btn-ghost btn-sm" onclick="pingServer()">Check Server</button>
+        </div>
+        <div class="form-grid">
+          <label class="full">
+            Staging Base URL
+            <input type="text" id="baseUrl" placeholder="http://192.168.8.21:37222" />
+          </label>
+          <label>
+            Username
+            <input type="text" id="username" placeholder="admin" />
+          </label>
+          <label>
+            Password (leave blank to keep saved)
+            <input type="password" id="password" placeholder="••••••••" />
+          </label>
+          <label>
+            Slow-Mo Delay (ms)
+            <input type="number" id="slowMo" value="300" min="0" max="3000" step="50" />
+          </label>
+          <label>
+            Client Code
+            <input type="text" id="clientCode" value="PENBROTHERS" />
+          </label>
+        </div>
+        <div class="row" style="justify-content: space-between; margin-top: 4px;">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="headed" checked />
+            Watch Live Browser (Headed)
+          </label>
+          <button class="btn-ghost btn-sm" onclick="saveEnv()">💾 Save .env</button>
+        </div>
+      </div>
+
+      <div class="card" style="flex: 1;">
+        <div class="card-header">
+          <h2>2. HRIS Modules to Test</h2>
+          <div class="row">
+            <button class="btn-ghost btn-sm" onclick="selectGroup('ALL')">All</button>
+            <button class="btn-ghost btn-sm" onclick="selectGroup('Smoke')">Smoke</button>
+            <button class="btn-ghost btn-sm" onclick="selectGroup('HRM')">HRM</button>
+            <button class="btn-ghost btn-sm" onclick="selectGroup('Payroll')">Payroll</button>
+            <button class="btn-ghost btn-sm" onclick="selectGroup('NONE')">Clear</button>
+          </div>
+        </div>
+        <div class="suite-list" id="suiteList"></div>
+        <div class="row" style="margin-top: 6px;">
+          <button class="btn-green" id="btnContinuous" style="width: 100%; justify-content: center; padding: 11px;" onclick="runTests('continuous')">🚀 Run Non-Stop Full HRIS Regression (All Modules + Auto-CRUD)</button>
+        </div>
+        <div class="row" style="margin-top: 4px;">
+          <button class="btn-primary" id="btnAuth" onclick="runTests('auth')">🔐 Login Setup</button>
+          <button class="btn-ghost" id="btnRun" style="flex: 1; justify-content: center;" onclick="runTests('selected')">▶ Run Checked Specs</button>
+          <button class="btn-danger" id="btnStop" onclick="stopRun()" disabled>⏹ Stop</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: Live Metrics & Streaming Console -->
+    <div class="col">
+      <div class="stats">
+        <div class="stat-box">
+          <div class="stat-label">Selected Specs</div>
+          <div class="stat-val" id="statSelected">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Passed</div>
+          <div class="stat-val pass" id="statPassed">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Failed</div>
+          <div class="stat-val fail" id="statFailed">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Auth Session</div>
+          <div class="stat-val" id="statAuth" style="font-size: 16px; margin-top: 8px;">—</div>
+        </div>
+      </div>
+
+      <div class="card terminal-card">
+        <div class="card-header">
+          <h2>Live Regression Console</h2>
+          <button class="btn-ghost btn-sm" onclick="clearConsole()">Clear Log</button>
+        </div>
+        <div id="terminal">Ready. Select modules on the left and click "▶ Run Selected Regression" to watch Chromium test PENBROTHERS HRIS live.</div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let suites = [];
+    let passedCount = 0;
+    let failedCount = 0;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      setTimeout(() => { el.style.display = 'none'; }, 3000);
+    }
+
+    function appendLog(text, cls = '') {
+      const term = document.getElementById('terminal');
+      const lines = text.split('\n');
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        if (!line && i === lines.length - 1) continue;
+        const span = document.createElement('div');
+        let lineCls = cls;
+        if (!lineCls) {
+          if (/^\s*✓|passed/i.test(line)) lineCls = 'log-pass';
+          else if (/^\s*✘|^\s*x\s+\d+|Error:|failed/i.test(line)) lineCls = 'log-fail';
+          else if (/Running \d+ test/i.test(line)) lineCls = 'log-info';
+        }
+        if (lineCls) span.className = lineCls;
+        span.textContent = line;
+        term.appendChild(span);
+
+        if (/^\s*[✓ok]+\s+\d+\s+\[/.test(line)) {
+          passedCount++;
+          document.getElementById('statPassed').textContent = passedCount;
+        } else if (/^\s*[✘x×]\s+\d+\s+\[/.test(line)) {
+          failedCount++;
+          document.getElementById('statFailed').textContent = failedCount;
+        }
+      }
+      term.scrollTop = term.scrollHeight;
+    }
+
+    function clearConsole() {
+      document.getElementById('terminal').innerHTML = '';
+      passedCount = 0;
+      failedCount = 0;
+      document.getElementById('statPassed').textContent = '0';
+      document.getElementById('statFailed').textContent = '0';
+    }
+
+    function setRunning(isRunning) {
+      document.getElementById('btnContinuous').disabled = isRunning;
+      document.getElementById('btnRun').disabled = isRunning;
+      document.getElementById('btnAuth').disabled = isRunning;
+      document.getElementById('btnStop').disabled = !isRunning;
+      const dot = document.getElementById('runDot');
+      const lbl = document.getElementById('runStatus');
+      if (isRunning) {
+        dot.className = 'dot amber';
+        lbl.textContent = 'Running Tests...';
+      } else {
+        dot.className = 'dot green';
+        lbl.textContent = 'Idle';
+      }
+    }
+
+    function updateSelectedCount() {
+      const count = document.querySelectorAll('.suite-cb:checked').length;
+      document.getElementById('statSelected').textContent = count;
+    }
+
+    function selectGroup(group) {
+      document.querySelectorAll('.suite-cb').forEach((cb) => {
+        if (group === 'ALL') cb.checked = true;
+        else if (group === 'NONE') cb.checked = false;
+        else cb.checked = cb.dataset.group === group;
+      });
+      updateSelectedCount();
+    }
+
+    function renderSuites() {
+      const container = document.getElementById('suiteList');
+      container.innerHTML = '';
+      const grouped = {};
+      for (const s of suites) {
+        if (s.isSetup) continue;
+        if (!grouped[s.group]) grouped[s.group] = [];
+        grouped[s.group].push(s);
+      }
+
+      for (const [group, items] of Object.entries(grouped)) {
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = `<div class="group-title">${group}</div>`;
+        for (const item of items) {
+          const row = document.createElement('div');
+          row.className = 'suite-item';
+          row.innerHTML = `
+            <label>
+              <input type="checkbox" class="suite-cb" value="${item.id}" data-group="${group}" checked onchange="updateSelectedCount()" />
+              <span>${item.name}</span>
+            </label>
+          `;
+          wrapper.appendChild(row);
+        }
+        container.appendChild(wrapper);
+      }
+      updateSelectedCount();
+    }
+
+    async function loadState() {
+      const res = await fetch('/api/state');
+      const data = await res.json();
+      suites = data.suites;
+      document.getElementById('baseUrl').value = data.env.BASE_URL || '';
+      document.getElementById('username').value = data.env.TEST_USERNAME || '';
+      document.getElementById('clientCode').value = data.env.CLIENT_CODE || 'PENBROTHERS';
+      document.getElementById('statAuth').textContent = data.authExists ? 'Saved ✓' : 'Not Logged In';
+      document.getElementById('statAuth').style.color = data.authExists ? '#4ade80' : '#f59e0b';
+      renderSuites();
+      setRunning(data.running);
+      pingServer();
+    }
+
+    async function saveEnv() {
+      const payload = {
+        BASE_URL: document.getElementById('baseUrl').value,
+        CLIENT_CODE: document.getElementById('clientCode').value,
+        TEST_USERNAME: document.getElementById('username').value,
+        TEST_PASSWORD: document.getElementById('password').value,
+      };
+      const res = await fetch('/api/env', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) {
+        document.getElementById('password').value = '';
+        showToast('Saved .env configuration');
+        pingServer();
+      }
+    }
+
+    async function pingServer() {
+      const dot = document.getElementById('serverDot');
+      const lbl = document.getElementById('serverStatus');
+      dot.className = 'dot amber';
+      lbl.textContent = 'Checking server...';
+      const res = await fetch('/api/ping', { method: 'POST' });
+      const data = await res.json();
+      if (data.ok) {
+        dot.className = 'dot green';
+        lbl.textContent = `Server Online (HTTP ${data.status})`;
+      } else {
+        dot.className = 'dot red';
+        lbl.textContent = data.status ? `Server Error (HTTP ${data.status})` : 'Server Unreachable';
+      }
+    }
+
+    async function runTests(mode) {
+      await saveEnv();
+      clearConsole();
+      const suiteIds = [...document.querySelectorAll('.suite-cb:checked')].map((el) => el.value);
+      const res = await fetch('/api/run', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode,
+          suiteIds,
+          headed: document.getElementById('headed').checked,
+          slowMo: Number(document.getElementById('slowMo').value || 300),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || 'Failed to start run');
+      }
+    }
+
+    async function stopRun() {
+      await fetch('/api/stop', { method: 'POST' });
+    }
+
+    async function openReport() {
+      await fetch('/api/open-report', { method: 'POST' });
+      showToast('Opening HTML report in browser...');
+    }
+
+    async function openPlaywrightUI() {
+      await fetch('/api/open-pw-ui', { method: 'POST' });
+      showToast('Launching Playwright Interactive UI Mode...');
+    }
+
+    // Live SSE stream
+    const evtSource = new EventSource('/api/events');
+    evtSource.addEventListener('run-start', (e) => {
+      const data = JSON.parse(e.data);
+      setRunning(true);
+      appendLog(`\n▶ Starting: ${data.command}\n`, 'log-info');
+    });
+    evtSource.addEventListener('log', (e) => {
+      const data = JSON.parse(e.data);
+      appendLog(data.text);
+    });
+    evtSource.addEventListener('run-end', (e) => {
+      const data = JSON.parse(e.data);
+      setRunning(false);
+      appendLog(
+        `\n${data.code === 0 ? '✅ Finished cleanly (exit code 0)' : `❌ Finished with errors (exit code ${data.code})`}\n`,
+        data.code === 0 ? 'log-pass' : 'log-fail'
+      );
+      loadState();
+    });
+
+    loadState();
+  </script>
+</body>
+</html>

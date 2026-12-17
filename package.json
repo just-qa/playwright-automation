@@ -1,0 +1,30 @@
+{
+  "name": "nbs-hris-playwright-e2e",
+  "version": "1.0.0",
+  "description": "Playwright E2E suite for NBS HRIS/Payroll (multi-client: see clients/*.env)",
+  "private": true,
+  "scripts": {
+    "start": "node utils/run-all.cjs",
+    "refresh:modules": "node utils/db-export-modules.cjs",
+    "activate:modules": "node utils/db-activate-modules.cjs activate",
+    "revert:modules": "node utils/db-activate-modules.cjs revert",
+    "test": "playwright test --project=all-modules",
+    "test:continuous": "playwright test --project=all-modules",
+    "test:legacy": "playwright test --project=legacy",
+    "test:auth": "playwright test --project=setup",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "qa:ui": "node ui/server.mjs",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "start:headed": "node utils/run-all.cjs --headed",
+    "test:keep-state": "node utils/run-all.cjs --no-activate"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "@types/node": "^22.0.0",
+    "dotenv": "^16.4.7",
+    "mysql2": "^3.26.1",
+    "typescript": "^5.7.3"
+  }
+}

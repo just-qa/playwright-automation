@@ -1,0 +1,370 @@
+{
+  "savedAt": "2026-12-03T07:25:20.470Z",
+  "db": "dci",
+  "rows": [
+    {
+      "id": 11,
+      "name": "Wizard",
+      "module": "wizard-win",
+      "level": 1,
+      "module_id": 0
+    },
+    {
+      "id": 12,
+      "name": "Data Migration",
+      "module": "data_migration-win",
+      "level": 1,
+      "module_id": 0
+    },
+    {
+      "id": 511,
+      "name": "POS",
+      "module": "pos-win",
+      "level": 1,
+      "module_id": 0
+    },
+    {
+      "id": 546,
+      "name": "Accounting",
+      "module": "accounting-win",
+      "level": 1,
+      "module_id": 0
+    },
+    {
+      "id": 1726,
+      "name": "Employee Groups",
+      "module": null,
+      "level": 3,
+      "module_id": 1541
+    },
+    {
+      "id": 1894,
+      "name": "Salary Rate Types",
+      "module": null,
+      "level": 3,
+      "module_id": 1541
+    },
+    {
+      "id": 2043,
+      "name": "Leave Earning Entry",
+      "module": null,
+      "level": 3,
+      "module_id": 2022
+    },
+    {
+      "id": 2136,
+      "name": "Medicines",
+      "module": null,
+      "level": 3,
+      "module_id": 2092
+    },
+    {
+      "id": 2715,
+      "name": "Employee Level Master List Report",
+      "module": null,
+      "level": 4,
+      "module_id": 2678
+    },
+    {
+      "id": 3051,
+      "name": "Multi Shift Schedule",
+      "module": null,
+      "level": 3,
+      "module_id": 3050
+    },
+    {
+      "id": 3058,
+      "name": "Time Allocation",
+      "module": null,
+      "level": 3,
+      "module_id": 3050
+    },
+    {
+      "id": 3062,
+      "name": "Time Correction",
+      "module": null,
+      "level": 3,
+      "module_id": 3050
+    },
+    {
+      "id": 3102,
+      "name": "Change Shift Cycles",
+      "module": null,
+      "level": 3,
+      "module_id": 3050
+    },
+    {
+      "id": 3255,
+      "name": "Time Sheet Per Project",
+      "module": null,
+      "level": 3,
+      "module_id": 3205
+    },
+    {
+      "id": 3358,
+      "name": "Time Allocation Audit Trail",
+      "module": null,
+      "level": 5,
+      "module_id": 3357
+    },
+    {
+      "id": 3362,
+      "name": "Time Correction Audit Trail",
+      "module": null,
+      "level": 5,
+      "module_id": 3357
+    },
+    {
+      "id": 3404,
+      "name": "Multi Shift Schedule Report",
+      "module": null,
+      "level": 4,
+      "module_id": 3403
+    },
+    {
+      "id": 3453,
+      "name": "Time Correction Report",
+      "module": null,
+      "level": 3,
+      "module_id": 3282
+    },
+    {
+      "id": 3500,
+      "name": "Summary Report of Attendance",
+      "module": null,
+      "level": 3,
+      "module_id": 3282
+    },
+    {
+      "id": 3675,
+      "name": "Payroll Reports",
+      "module": null,
+      "level": 3,
+      "module_id": 3503
+    },
+    {
+      "id": 3935,
+      "name": "SSS Form B-304",
+      "module": null,
+      "level": 4,
+      "module_id": 3928
+    },
+    {
+      "id": 4030,
+      "name": "BIR 1601 F",
+      "module": null,
+      "level": 5,
+      "module_id": 4017
+    },
+    {
+      "id": 4036,
+      "name": "BIR 1603",
+      "module": null,
+      "level": 5,
+      "module_id": 4017
+    },
+    {
+      "id": 4037,
+      "name": "Annual Information Return",
+      "module": null,
+      "level": 5,
+      "module_id": 4017
+    },
+    {
+      "id": 4038,
+      "name": "Annual",
+      "module": null,
+      "level": 4,
+      "module_id": 4016
+    },
+    {
+      "id": 4369,
+      "name": "Nth Month Pay Report",
+      "module": null,
+      "level": 4,
+      "module_id": 4253
+    },
+    {
+      "id": 4396,
+      "name": "Export",
+      "module": null,
+      "level": 6,
+      "module_id": 4395
+    },
+    {
+      "id": 4400,
+      "name": "Export",
+      "module": null,
+      "level": 6,
+      "module_id": 4399
+    },
+    {
+      "id": 4404,
+      "name": "Export",
+      "module": null,
+      "level": 6,
+      "module_id": 4403
+    },
+    {
+      "id": 4408,
+      "name": "Schedule 5 (Final Tax)",
+      "module": null,
+      "level": 5,
+      "module_id": 4407
+    },
+    {
+      "id": 4409,
+      "name": "Schedule 6 (Fringe Benefit)",
+      "module": null,
+      "level": 5,
+      "module_id": 4407
+    },
+    {
+      "id": 4410,
+      "name": "Schedule 7.1 (Terminated Employees)",
+      "module": null,
+      "level": 5,
+      "module_id": 4407
+    },
+    {
+      "id": 4411,
+      "name": "Schedule 7.2 (Tax Exempt)",
+      "module": null,
+      "level": 5,
+      "module_id": 4407
+    },
+    {
+      "id": 4429,
+      "name": "Schedule 7.2 Spreadsheet",
+      "module": null,
+      "level": 5,
+      "module_id": 4407
+    },
+    {
+      "id": 4476,
+      "name": "Customer Relation Management",
+      "module": "customer_relation_management-win",
+      "level": 1,
+      "module_id": 0
+    },
+    {
+      "id": 4655,
+      "name": "Item Management",
+      "module": "item_management-win",
+      "level": 1,
+      "module_id": 0
+    },
+    {
+      "id": 4856,
+      "name": "Purchasing",
+      "module": "purchasing-win",
+      "level": 1,
+      "module_id": 0
+    },
+    {
+      "id": 5277,
+      "name": "Sales",
+      "module": "sales-win",
+      "level": 1,
+      "module_id": 0
+    },
+    {
+      "id": 5575,
+      "name": "Production",
+      "module": "production-win",
+      "level": 1,
+      "module_id": 0
+    },
+    {
+      "id": 5726,
+      "name": "Service",
+      "module": "service-win",
+      "level": 1,
+      "module_id": 0
+    },
+    {
+      "id": 5792,
+      "name": "Inventory",
+      "module": "inventory-win",
+      "level": 1,
+      "module_id": 0
+    },
+    {
+      "id": 6267,
+      "name": "Fixed Asset Management",
+      "module": "fixed_asset_management-win",
+      "level": 1,
+      "module_id": 0
+    },
+    {
+      "id": 6387,
+      "name": "Logistics",
+      "module": "logistics-win",
+      "level": 1,
+      "module_id": 0
+    },
+    {
+      "id": 6421,
+      "name": "Travel Management",
+      "module": "travel_management-win",
+      "level": 1,
+      "module_id": 0
+    },
+    {
+      "id": 6503,
+      "name": "Ticket",
+      "module": "ticket-win",
+      "level": 1,
+      "module_id": 0
+    },
+    {
+      "id": 6625,
+      "name": "Time Allocation",
+      "module": null,
+      "level": 2,
+      "module_id": 6543
+    },
+    {
+      "id": 6634,
+      "name": "Time Correction",
+      "module": null,
+      "level": 2,
+      "module_id": 6543
+    },
+    {
+      "id": 6640,
+      "name": "My Profile",
+      "module": null,
+      "level": 3,
+      "module_id": 6639
+    },
+    {
+      "id": 6699,
+      "name": "Reimbursements",
+      "module": null,
+      "level": 3,
+      "module_id": 6658
+    },
+    {
+      "id": 6720,
+      "name": "Approve Time Allocation",
+      "module": null,
+      "level": 3,
+      "module_id": 6719
+    },
+    {
+      "id": 6726,
+      "name": "Approve Time Correction",
+      "module": null,
+      "level": 3,
+      "module_id": 6719
+    },
+    {
+      "id": 7203,
+      "name": "Philhealth  Diff",
+      "module": null,
+      "level": 5,
+      "module_id": 4332
+    }
+  ]
+}
