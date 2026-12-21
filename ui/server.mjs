@@ -262,7 +262,10 @@ const server = http.createServer(async (req, res) => {
 
       if (headed) args.push('--headed');
 
-      const result = runPlaywrightCommand(args, { SLOW_MO: String(slowMo) });
+      const result = runPlaywrightCommand(args, {
+        SLOW_MO: String(slowMo),
+        PW_HEADED: headed ? '1' : '0',
+      });
       return sendJson(res, result.started ? 200 : 409, result);
     }
 

@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { getEnvConfig } from './env';
 
 /**
  * Data-driven module catalog, generated from the staging DB (`tbl_modules`)
@@ -23,12 +24,11 @@ export interface DbModule {
   path: string;
 }
 
-/** Per-client data folder: data/<DB_NAME>/ (e.g. data/dci/modules.json). Falls back to CLIENT_CODE. */
+/** Per-client data folder: data/<DB_NAME || CLIENT>/ (e.g. data/dci/modules.json). */
 export function dataDir(): string {
-  const target = (process.env.TARGET_ENV || 'prod').trim().toLowerCase() === 'dev' ? 'dev' : 'prod';
-  const dbName = process.env.DB_NAME || (target === 'dev' ? process.env.DEV_DB_NAME : process.env.PROD_DB_NAME);
-  const client = (dbName || process.env.CLIENT_CODE || 'penbrothers').trim().toLowerCase();
-  return path.resolve(__dirname, '../data', client);
+  const env = getEnvConfig(false);
+  const clientKey = (env.db.name || env.client || env.clientCode || 'default').trim().toLowerCase();
+  return path.resolve(__dirname, '../data', clientKey);
 }
 
 const MODULES_FILE = () => path.join(dataDir(), 'modules.json');

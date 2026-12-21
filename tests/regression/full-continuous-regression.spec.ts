@@ -6,7 +6,8 @@ import { DesktopPage } from '../../pages/DesktopPage';
 import { AutoCrudEngine, SubModuleReport } from '../../pages/AutoCrudEngine';
 import { getEnvConfig } from '../../utils/env';
 import { ServerErrorMonitor } from '../../utils/extjsHelpers';
-import { getDesktopRoots, getPlanScreen, getWindowScreens } from '../../utils/modules';
+import { getDesktopRoots, getWindowScreens } from '../../utils/modules';
+import { resolveCrudOptions, runModuleLeafInWindow } from '../helpers/moduleSmokeRunner';
 
 /**
  * ONE test, ONE login, EVERY module — no menu, no folder picking.
@@ -28,8 +29,7 @@ test('HRIS - Full Regression (Administration first, all DB modules)', async ({ p
   test.setTimeout(0);
 
   const env = getEnvConfig(true);
-  const crudScope = (process.env.CRUD_SCOPE || '').toLowerCase();
-  const allowAllCrud = crudScope === 'all';
+  const crudOptions = resolveCrudOptions();
   const maxPerModule = Number.parseInt(process.env.MAX_SUBMODULES_PER_MODULE || '0', 10) || 0;
   const roots = getDesktopRoots();
 
@@ -56,16 +56,6 @@ test('HRIS - Full Regression (Administration first, all DB modules)', async ({ p
   await loginPage.goto();
   await loginPage.login(env.username, env.password, env.companyName);
   console.log('[LOGIN] Authenticated - starting crawl...\n');
-
-  // Plan-driven CRUD decision: DB rights (New/Edit/Post/Approve) decide what is safe to create.
-  const decideCrud = (windowTitle: string, navPath: string[]): { run: boolean; tag: string; why: string } => {
-    const plan = getPlanScreen(windowTitle, navPath);
-    if (!plan) return { run: engine.shouldRunCrud(navPath, allowAllCrud), tag: 'UNPLANNED', why: 'not in DB plan - default rules' };
-    const guard = engine.shouldRunCrud(navPath, allowAllCrud); // sensitive-module skip list
-    if (plan.action === 'MASTER' && plan.capabilities.create) return { run: guard, tag: 'MASTER', why: guard ? plan.reason : 'sensitive module - skipped by safety list' };
-    if (plan.action === 'TRANSACTION' && plan.capabilities.create && (allowAllCrud || crudScope === 'transactions')) return { run: guard, tag: 'TRANSACTION', why: plan.reason };
-    return { run: false, tag: plan.action, why: plan.reason };
-  };
 
   for (const mod of roots) {
     console.log(`\n==================== MODULE: ${mod.title.toUpperCase()} ====================`);
@@ -110,51 +100,31 @@ test('HRIS - Full Regression (Administration first, all DB modules)', async ({ p
     for (let idx = 0; idx < listToRun.length; idx++) {
       const leaf = listToRun[idx];
       const fullPath = leaf.path.join(' > ');
-      const start = Date.now();
-      monitor.clear();
 
-      let loadStatus: 'PASS' | 'FAIL' = 'PASS';
-      let crudStatus: 'PASS' | 'FAIL' | 'SKIPPED' = 'SKIPPED';
-      let notes = 'Loaded cleanly';
-      const decision = decideCrud(mod.title, leaf.path);
+      console.log(`  -> [OPEN] (${idx + 1}/${listToRun.length}) ${mod.title} > ${fullPath}`);
 
-      try {
-        const clicked = await engine.clickTreeLeaf(moduleWindow, mod.key, leaf.text);
-        if (!clicked) {
-          loadStatus = 'FAIL';
-          notes = 'Tree node not found/clickable in navigation panel';
-        } else {
-          const extErr = await engine.captureAndCloseAnyErrorDialog();
-          if (extErr) {
-            loadStatus = 'FAIL';
-            notes = `App Error: ${extErr}`;
-          } else if (monitor.errors.length > 0) {
-            loadStatus = 'FAIL';
-            notes = `Server Error: ${monitor.errors.map((e) => `[${e.status}] ${e.snippet}`).join(' ; ')}`;
-          } else if (decision.run) {
-            const crudRes = await engine.runAutoCrudOnCurrentTab(moduleWindow, leaf.text);
-            crudStatus = crudRes.status;
-            notes = `[${decision.tag}] ${crudRes.note}`;
-          } else {
-            notes = `Loaded cleanly [${decision.tag}] ${decision.why}`;
-          }
-        }
-      } catch (err) {
-        const msg = err instanceof Error ? err.message : String(err);
-        if (loadStatus === 'PASS' && crudStatus === 'SKIPPED') crudStatus = 'FAIL';
-        notes = `Exception: ${msg.slice(0, 240)}`;
-        await engine.captureAndCloseAnyErrorDialog().catch(() => {});
-        await engine.clearStrayDialogs().catch(() => {});
-      }
+      const { report } = await runModuleLeafInWindow({
+        moduleWindow,
+        windowKey: mod.key,
+        windowTitle: mod.title,
+        leafText: leaf.text,
+        navPath: leaf.path,
+        engine,
+        monitor,
+        crudOptions,
+      });
 
-      await engine.closeClosableCenterTabs(moduleWindow).catch(() => {});
-
-      const durationMs = Date.now() - start;
-      reports.push({ mainModule: mod.title, navPath: leaf.path, label: fullPath, loadStatus, crudStatus, notes, durationMs });
+      reports.push(report);
 
       const badge =
-        loadStatus === 'FAIL' ? '[LOAD FAIL]' : crudStatus === 'PASS' ? '[CRUD PASS]' : crudStatus === 'FAIL' ? '[CRUD FAIL]' : '[LOAD OK]  ';
-      console.log(`  (${idx + 1}/${listToRun.length}) ${badge} ${fullPath} (${(durationMs / 1000).toFixed(1)}s) -> ${notes}`);
+        report.loadStatus === 'FAIL'
+          ? '[LOAD FAIL]'
+          : report.crudStatus === 'PASS'
+            ? '[CRUD PASS]'
+            : report.crudStatus === 'FAIL'
+              ? '[CRUD FAIL]'
+              : '[LOAD OK]  ';
+      console.log(`  (${idx + 1}/${listToRun.length}) ${badge} ${fullPath} (${(report.durationMs / 1000).toFixed(1)}s) -> ${report.notes}`);
     }
 
     await engine.closeModuleWindow(moduleWindow);

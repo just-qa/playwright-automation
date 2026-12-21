@@ -7,7 +7,8 @@ const ROOT = path.join(__dirname, '..');
 const args = process.argv.slice(2);
 const noActivate = args.includes('--no-activate');
 const rest = args.filter(a => a !== '--no-activate');
-const sh = (cmd, a) => spawnSync(cmd, a, { cwd: ROOT, stdio: 'inherit', shell: true });
+const sh = (cmd, a, extraEnv = {}) =>
+  spawnSync(cmd, a, { cwd: ROOT, stdio: 'inherit', shell: true, env: { ...process.env, ...extraEnv } });
 
 let reverted = false;
 const revert = () => {
@@ -28,7 +29,15 @@ try {
   console.log('[2/4] Refreshing module list + CRUD plan from DB...');
   if (sh('node', ['utils/db-export-modules.cjs']).status !== 0) console.log('[WARN] DB refresh failed - using existing data');
   console.log('[3/4] Running full regression (one login, Administration first)...');
-  code = sh('npx', ['playwright', 'test', '--project=all-modules', '--workers=1', '--reporter=list', ...rest]).status ?? 1;
+  const isHeaded = rest.includes('--headed') || rest.includes('--debug');
+  code = sh(
+    'npx',
+    ['playwright', 'test', '--project=all-modules', '--workers=1', '--reporter=list', ...rest],
+    {
+      SKIP_DB_ACTIVATE: '1',
+      ...(isHeaded ? { PW_HEADED: '1' } : {}),
+    }
+  ).status ?? 1;
 } finally {
   revert();
 }

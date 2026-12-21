@@ -6,12 +6,11 @@ import { LoginPage } from '../pages/LoginPage';
 import { getEnvConfig } from '../utils/env';
 import { ServerErrorMonitor } from '../utils/extjsHelpers';
 
-setup('authenticate and save storage state for PENBROTHERS HRIS', async ({ page }) => {
-  const env = getEnvConfig(true);
+setup('authenticate and save storage state for HRIS', async ({ page }) => {
+  const env = getEnvConfig(true, 'hris');
   const monitor = new ServerErrorMonitor(page);
   monitor.start();
 
-  // Ensure playwright/.auth directory exists
   fs.mkdirSync(path.dirname(AUTH_FILE), { recursive: true });
 
   const loginPage = new LoginPage(page);
@@ -24,9 +23,9 @@ setup('authenticate and save storage state for PENBROTHERS HRIS', async ({ page 
   );
   await expect(desktopShell.first()).toBeVisible({ timeout: 25_000 });
 
-  monitor.assertNoServerErrors('Global authentication setup');
+  monitor.assertNoServerErrors(`Global HRIS authentication setup (${env.clientCode})`);
   monitor.stop();
 
-  // Persist cookies (sessid) + localStorage (x-token) for all module tests
+  // Persist cookies (sessid) + localStorage (x-token) for all HRIS module tests
   await page.context().storageState({ path: AUTH_FILE });
 });

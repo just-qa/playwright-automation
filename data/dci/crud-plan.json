@@ -4635,8 +4635,8 @@
           "void": false,
           "post": true,
           "approve": false,
-          "exportable": false,
-          "importable": false
+          "exportable": true,
+          "importable": true
         },
         "js": "utilities.work_from_home_schedules",
         "originally_inactive": false

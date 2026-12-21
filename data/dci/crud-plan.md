@@ -1,6 +1,6 @@
 # DCI - CRUD plan (generated from tbl_modules)
 
-Generated 2026-12-03T07:35:56.751Z | windows: 23 | leaf modules: 1023
+Generated 2026-12-21T02:38:18.003Z | windows: 23 | leaf modules: 1023
 
 | Action | Meaning |
 | :-- | :-- |

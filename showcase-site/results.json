@@ -1,0 +1,139 @@
+{
+  "title": "Sample Smoke Testing Automation — Playwright",
+  "client": "PENBROTHERS",
+  "environment": "penbrothers-stage",
+  "browser": "Chromium (Playwright 1.50)",
+  "recordedAt": "2026-12-17T07:36:37.246Z",
+  "totalDurationSec": 120.7,
+  "totalSteps": 12,
+  "passedSteps": 12,
+  "failedSteps": 0,
+  "steps": [
+    {
+      "id": 1,
+      "group": "Authentication",
+      "label": "Open ERP Login Page (/erp/)",
+      "status": "passed",
+      "startSec": 0,
+      "endSec": 9.3,
+      "durationSec": 9.3,
+      "detail": "Login form rendered with Username, Password, Company, and Login button.",
+      "screenshot": "screenshots/01-login-screen.png"
+    },
+    {
+      "id": 2,
+      "group": "Authentication",
+      "label": "Sign In & Verify Desktop Shell",
+      "status": "passed",
+      "startSec": 9.3,
+      "endSec": 17.9,
+      "durationSec": 8.6,
+      "detail": "Authenticated via route.php (HTTP 200), session established, desktop shell loaded with 0 errors.",
+      "screenshot": "screenshots/02-desktop-authenticated.png"
+    },
+    {
+      "id": 3,
+      "group": "HRM",
+      "label": "HRM > Departments",
+      "status": "passed",
+      "startSec": 17.9,
+      "endSec": 23.3,
+      "durationSec": 5.4,
+      "detail": "Module grid loaded cleanly — 0 PHP/SQL errors, 0 HTTP 4xx/5xx responses.",
+      "screenshot": "screenshots/03-hrm-departments.png"
+    },
+    {
+      "id": 4,
+      "group": "HRM",
+      "label": "HRM > Employees",
+      "status": "passed",
+      "startSec": 26.2,
+      "endSec": 45.6,
+      "durationSec": 19.4,
+      "detail": "Module grid loaded cleanly — 0 PHP/SQL errors, 0 HTTP 4xx/5xx responses."
+    },
+    {
+      "id": 5,
+      "group": "HRM",
+      "label": "HRM > Leave Types",
+      "status": "passed",
+      "startSec": 48.8,
+      "endSec": 52.9,
+      "durationSec": 4.1,
+      "detail": "Module grid loaded cleanly — 0 PHP/SQL errors, 0 HTTP 4xx/5xx responses."
+    },
+    {
+      "id": 6,
+      "group": "Time Management",
+      "label": "Time Management > Holidays",
+      "status": "passed",
+      "startSec": 55.5,
+      "endSec": 60.3,
+      "durationSec": 4.8,
+      "detail": "Module grid loaded cleanly — 0 PHP/SQL errors, 0 HTTP 4xx/5xx responses.",
+      "screenshot": "screenshots/04-tm-holidays.png"
+    },
+    {
+      "id": 7,
+      "group": "Time Management",
+      "label": "Time Management > Shift Schedules",
+      "status": "passed",
+      "startSec": 63.1,
+      "endSec": 68,
+      "durationSec": 4.9,
+      "detail": "Module grid loaded cleanly — 0 PHP/SQL errors, 0 HTTP 4xx/5xx responses."
+    },
+    {
+      "id": 8,
+      "group": "Payroll",
+      "label": "Payroll > Earnings",
+      "status": "passed",
+      "startSec": 71,
+      "endSec": 79.3,
+      "durationSec": 8.3,
+      "detail": "Module grid loaded cleanly — 0 PHP/SQL errors, 0 HTTP 4xx/5xx responses.",
+      "screenshot": "screenshots/05-payroll-earnings.png"
+    },
+    {
+      "id": 9,
+      "group": "Payroll",
+      "label": "Payroll > Deductions",
+      "status": "passed",
+      "startSec": 82.6,
+      "endSec": 90.4,
+      "durationSec": 7.8,
+      "detail": "Module grid loaded cleanly — 0 PHP/SQL errors, 0 HTTP 4xx/5xx responses."
+    },
+    {
+      "id": 10,
+      "group": "Payroll",
+      "label": "Payroll > Allowances",
+      "status": "passed",
+      "startSec": 93.9,
+      "endSec": 101.9,
+      "durationSec": 8,
+      "detail": "Module grid loaded cleanly — 0 PHP/SQL errors, 0 HTTP 4xx/5xx responses."
+    },
+    {
+      "id": 11,
+      "group": "Administration",
+      "label": "Administration > Branches",
+      "status": "passed",
+      "startSec": 105,
+      "endSec": 109.2,
+      "durationSec": 4.2,
+      "detail": "Module grid loaded cleanly — 0 PHP/SQL errors, 0 HTTP 4xx/5xx responses.",
+      "screenshot": "screenshots/06-admin-branches.png"
+    },
+    {
+      "id": 12,
+      "group": "Administration",
+      "label": "Administration > Users",
+      "status": "passed",
+      "startSec": 112,
+      "endSec": 117.6,
+      "durationSec": 5.6,
+      "detail": "Module grid loaded cleanly — 0 PHP/SQL errors, 0 HTTP 4xx/5xx responses."
+    }
+  ]
+}

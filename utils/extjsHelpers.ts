@@ -170,6 +170,7 @@ export async function selectExtComboByInput(
   input: Locator,
   optionText?: string | RegExp
 ): Promise<string> {
+  await input.scrollIntoViewIfNeeded({ timeout: 5_000 }).catch(() => {});
   await expect(input).toBeVisible({ timeout: 10_000 });
 
   // ExtJS combobox trigger lives in the same .x-form-trigger-wrap parent
@@ -194,9 +195,14 @@ export async function selectExtComboByInput(
   const listItems = boundList.locator('.x-boundlist-item');
   await expect(listItems.first()).toBeVisible({ timeout: 15_000 });
 
-  const targetItem = optionText
-    ? listItems.filter({ hasText: optionText }).first()
-    : listItems.first();
+  let targetItem: Locator;
+  if (optionText) {
+    targetItem = listItems.filter({ hasText: optionText }).first();
+  } else {
+    // Prefer the first non-empty, non-placeholder option (skip "-- Select --", "None", blank)
+    const realItems = listItems.filter({ hasText: /\S/ }).filter({ hasNotText: /^\s*(-+\s*select.*-*\s*|none|select\s+\.\.\.)\s*$/i });
+    targetItem = (await realItems.count()) > 0 ? realItems.first() : listItems.first();
+  }
 
   await expect(targetItem).toBeVisible({ timeout: 10_000 });
   const chosenText = (await targetItem.innerText()).trim();
